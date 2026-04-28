@@ -2,6 +2,7 @@ import os
 import random
 import sys
 import time
+from turtle import Screen
 import pygame as pg
 
 
@@ -141,11 +142,26 @@ class Bomb:
         screen.blit(self.img, self.rct)
 
 
+class score:
+    """
+    スコアに関するクラス
+    """
+    def __init__(self):
+        self.font = pg.font.SysFont(None,30)
+        self.img = self.font.render("score:0",0,(0,0,255))
+        self.score = 0
+    def update(self,screen):
+        txt = (f"Score: {self.score}")
+        self.img = self.font.render(txt, 0, (0,0,255))
+        screen.blit(self.img, (100, HEIGHT - 50))
+        
+
 def main():
     pg.display.set_caption("たたかえ！こうかとん")
     screen = pg.display.set_mode((WIDTH, HEIGHT))    
     bg_img = pg.image.load("fig/pg_bg.jpg")
     bird = Bird((300, 200))
+    Score = score()
     # bomb = Bomb((255, 0, 0), 10)
     bombs = [Bomb((255,0,0),10) for _ in range(NUM_OF_BOMBS)]
 
@@ -181,6 +197,8 @@ def main():
                     pg.display.update()
                     time.sleep(1)
 
+                    Score.score += 1
+
         bombs = [bomb for bomb in bombs if bomb is not None]
 
         key_lst = pg.key.get_pressed()
@@ -189,6 +207,7 @@ def main():
              beam.update(screen)   
         for bomb in bombs:
             bomb.update (screen)
+        Score.update(screen)
         pg.display.update()
         tmr += 1
         clock.tick(50)
