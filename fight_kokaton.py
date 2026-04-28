@@ -197,7 +197,7 @@ def main():
                     pg.display.update()
                     time.sleep(1)
 
-                    Score.score += 1
+                    Score.score += 1 #スコアに１を足す
 
         bombs = [bomb for bomb in bombs if bomb is not None]
 
